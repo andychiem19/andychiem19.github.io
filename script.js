@@ -117,11 +117,11 @@ document.querySelectorAll(".proj .org").forEach((p) => {
   p.setAttribute("aria-label", "Organization: " + name);
 });
 
-// Project links are output port flags named after the signal: eth_100g.writeup, swift_greeks.github
+// Project links are output port flags named after the signal: eth_100g.writeup, swift_greeks.github, tof_radar.website
 document.querySelectorAll(".proj .links a").forEach((a) => {
   const sig = a.closest(".proj").querySelector(".cap-head span").textContent;
   a.setAttribute("aria-label", a.textContent);
-  a.textContent = `${sig}.${/github/i.test(a.textContent) ? "github" : "writeup"}`;
+  a.textContent = `${sig}.${(a.textContent.match(/github|website/i) || ["writeup"])[0].toLowerCase()}`;
 });
 
 // RUN: run the capture like a simulator. Sim time advances a clock tick at a time, the traces redraw behind the
@@ -671,12 +671,15 @@ if (mux) {
 
   mux.querySelector(".mux-prev").addEventListener("click", () => select(cur - 1, true));
   mux.querySelector(".mux-next").addEventListener("click", () => select(cur + 1, true));
+  mux.querySelector(".k-n").textContent = arts.length > 1 ? `0–${Math.min(arts.length, 10) - 1}` : "0";  // digits jump to inx (first 10)
   addEventListener("keydown", (e) => {
-    if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || e.altKey || e.ctrlKey || e.metaKey) return;
+    const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    const digit = /^\d$/.test(e.key) && +e.key < arts.length;
+    if ((!step && !digit) || e.altKey || e.ctrlKey || e.metaKey || e.target.closest("input, textarea, select, [contenteditable]")) return;
     const r = panel.getBoundingClientRect();
     if (r.top > innerHeight / 2 || r.bottom < innerHeight / 2) return;
     e.preventDefault();
-    select(cur + (e.key === "ArrowRight" ? 1 : -1), true);
+    select(step ? cur + step : +e.key, true);
   });
   addEventListener("resize", layout);
 

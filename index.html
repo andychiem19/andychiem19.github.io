@@ -44,8 +44,8 @@
   <!-- Signal nav: each section is a one-hot signal; the cursor tracks your scroll position -->
   <nav class="signals" aria-label="Sections">
     <a href="#home" aria-label="Home"><span>home</span><i></i></a>
-    <a href="#timeline" aria-label="Education and experience"><span>timeline</span><i></i></a>
     <a href="#projects" aria-label="Projects"><span>projects</span><i></i></a>
+    <a href="#timeline" aria-label="Education and experience"><span>timeline</span><i></i></a>
     <b class="scrub" aria-hidden="true"></b>
   </nav>
 
@@ -91,68 +91,6 @@
       </div>
     </section>
 
-    <!-- Timeline: education on a year axis, experience in a zoomed month window. Rows are placed by
-         data-start / data-end (YYYY-MM, inclusive; leave data-end off for "present"); newest on top.
-         Text in .more is dropped on phones, so keep the short label first. Clicking a value opens its details
-         (the row's <dl class="tl-sub">: where, gpa, clubs, note) in an inspector pane; replace "your one-liner here"
-         with your own note and remove class="todo". -->
-    <section class="panel timeline" id="timeline">
-      <div class="tl reveal">
-        <h2 class="cap-title">Education <span><span class="lg">2020 → 2028 · 1 tick = 1 yr</span><span class="sm">'20–'28 · 1 yr/tick</span></span></h2>
-        <div class="tl-capture edu" data-from="2020-01" data-to="2028-12" data-unit="year">
-          <div class="tl-row">
-            <span class="tl-lbl"><img src="assets/logos/cornell.svg" alt="">cornell</span>
-            <span class="tl-trace"><span class="val" data-start="2026-08" data-end="2028-05" data-name="Cornell University"
-              data-info="B.S. Electrical &amp; Computer Engineering · 2026 – 2028">Cornell<span class="more"> · BS ECE</span></span></span>
-            <dl class="tl-sub"><dt>where</dt><dd>Ithaca, NY</dd><dt>clubs</dt><dd>IEEE · Big Red Billiards Club · Blockchain</dd><dt>note</dt><dd class="todo">your one-liner here</dd></dl>
-          </div>
-          <div class="tl-row">
-            <span class="tl-lbl"><img src="assets/logos/drexel.svg" alt="">drexel</span>
-            <span class="tl-trace"><span class="val" data-start="2024-09" data-end="2026-06" data-name="Drexel University"
-              data-info="B.S. Electrical &amp; Computer Engineering · 2024 – 2026">Drexel<span class="more"> · BS ECE</span></span></span>
-            <dl class="tl-sub"><dt>where</dt><dd>Philadelphia, PA</dd><dt>gpa</dt><dd>3.7 / 4.0</dd><dt>clubs</dt><dd>Army ROTC · SASE · Electric Racing</dd><dt>note</dt><dd>At Drexel, I engaged in undergraduate research and gained valuable industry experience through a co-op at WMI. Outside school, I enjoyed rucking to the Please Touch Museum with Task Force Dragon, and getting Thai tea from Pete's Little Lunch Box.</dd></dl>
-          </div>
-          <div class="tl-row">
-            <span class="tl-lbl"><img src="assets/logos/ib.svg" alt="">ib</span>
-            <span class="tl-trace"><span class="val" data-start="2022-09" data-end="2024-06" data-name="International Baccalaureate"
-              data-info="IB Diploma Programme at Central High School · 2022 – 2024">IB<span class="more"> Diploma</span></span></span>
-            <dl class="tl-sub"><dt>where</dt><dd>Philadelphia, PA (at Central High School)</dd><dt>note</dt><dd class="todo">your one-liner here</dd></dl>
-          </div>
-          <div class="tl-row">
-            <span class="tl-lbl"><img src="assets/logos/chs.svg" alt="">chs</span>
-            <span class="tl-trace"><span class="val" data-start="2020-09" data-end="2024-06" data-name="Central High School"
-              data-info="Bachelor of Arts · 2020 – 2024">Central<span class="more"> HS · BA</span></span></span>
-            <dl class="tl-sub"><dt>where</dt><dd>Philadelphia, PA</dd><dt>gpa</dt><dd>4.35 / 4.0</dd><dt>clubs</dt><dd>VP, CHS String Orchestra · President, Martial Arts Club</dd><dt>note</dt><dd class="todo">your one-liner here</dd></dl>
-          </div>
-        </div>
-        <svg class="zoom" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <line vector-effect="non-scaling-stroke" /><line vector-effect="non-scaling-stroke" />
-        </svg>
-        <h2 class="cap-title">Experience <span><span class="lg">zoom · 1 tick = 1 mo</span><span class="sm">zoom · 1 mo/tick</span></span></h2>
-        <div class="tl-capture exp" data-from="2025-09" data-to="2027-03" data-unit="month">
-          <div class="tl-row">
-            <span class="tl-lbl"><img src="assets/logos/c2s2.svg" alt="">c2s2</span>
-            <span class="tl-trace"><span class="val" data-start="2026-11" data-name="Cornell Custom Silicon Systems"
-              data-info="Digital Subteam Member · Nov 2026 – present">C2S2<span class="more"> · Digital</span></span></span>
-            <dl class="tl-sub"><dt>where</dt><dd>Ithaca, NY</dd><dt>note</dt><dd class="todo">your one-liner here</dd></dl>
-          </div>
-          <div class="tl-row">
-            <span class="tl-lbl"><img src="assets/logos/wmi.svg" alt="">wmi</span>
-            <span class="tl-trace"><span class="val" data-start="2026-03" data-end="2026-08" data-name="Woodward McCoach, Inc."
-              data-info="FPGA Development Engineer (internship) · Mar – Aug 2026">FPGA<span class="more"> Dev Engineer</span></span></span>
-            <dl class="tl-sub"><dt>where</dt><dd>West Chester, PA</dd><dt>note</dt><dd class="todo">your one-liner here</dd></dl>
-          </div>
-          <div class="tl-row">
-            <span class="tl-lbl"><img src="assets/logos/vandal.svg" alt="">vandal</span>
-            <span class="tl-trace"><span class="val" data-start="2025-11" data-end="2026-05" data-name="Drexel VLSI and Algorithms Lab (VANDAL)"
-              data-info="Research Assistant · Nov 2025 – May 2026">Research<span class="more"> Asst.</span></span></span>
-            <dl class="tl-sub"><dt>where</dt><dd>Philadelphia, PA</dd><dt>note</dt><dd class="todo">your one-liner here</dd></dl>
-          </div>
-        </div>
-        <p class="tl-hint"><span class="on-mouse"><span class="w">hover over or </span>click</span><span class="on-touch">tap</span> any <span class="w">bar</span><span class="l">entry</span> to inspect it</p>
-      </div>
-    </section>
-
     <!-- Projects: a mux. Each <article> is an input; script.js builds the input list and sel bus from them,
          so adding a project is just adding an article. Print lists every project in full. -->
     <section class="panel projects" id="projects">
@@ -165,6 +103,7 @@
             <button type="button" class="mux-prev" aria-label="Previous project">◀&#xFE0E;</button>
             <code class="mux-sel" aria-live="polite"></code>
             <button type="button" class="mux-next" aria-label="Next project">▶&#xFE0E;</button>
+            <p class="mux-keys" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> select <kbd class="k-n"></kbd> jump</p>
           </div>
           <div class="mux-out">
             <article class="proj" id="p-ethernet" data-slug="ethernet">
@@ -396,8 +335,88 @@
                 <p class="diagram-info" aria-live="polite">Select a block to see what it does.</p>
               </div>
             </article>
+            <article class="proj" id="p-radar" data-slug="radar">
+              <div class="content">
+                <p class="cap-head done"><span>tof_radar</span><i aria-hidden="true"></i><b>Done</b></p>
+                <h3>Radar Scanner</h3>
+                <p class="subtitle todo">Integrated a VL53L0X ToF sensor and SG90 servo to sweep 180&deg and detect changes in the environment.</p>
+                <p class="org" data-sig="cornell">Organization: Cornell University <span class="status done">Complete</span></p>
+                <ul class="chips">
+                  <li>Embedded</li>
+                  <li>C</li>
+                </ul>
+                <p class="links"><a href="radar/index.html">See the website</a></p>
+              </div>
+              <div class="visual shot">
+                <img class="gif" src="assets/radar-demo.gif" width="880" height="495" loading="lazy"
+                  alt="The radar display calibrating against an empty scan area, then flagging a MOTION blip where an object appears in front of the scanner.">
+                <img class="print-only" src="radar/images/system-diagram.png" alt="Block diagram of the radar scanner firmware and hardware.">
+              </div>
+            </article>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Timeline: education on a year axis, experience in a zoomed month window. Rows are placed by
+         data-start / data-end (YYYY-MM, inclusive; leave data-end off for "present"); newest on top.
+         Text in .more is dropped on phones, so keep the short label first. Clicking a value opens its details
+         (the row's <dl class="tl-sub">: where, gpa, clubs, note) in an inspector pane; replace "your one-liner here"
+         with your own note and remove class="todo". -->
+    <section class="panel timeline" id="timeline">
+      <div class="tl reveal">
+        <h2 class="cap-title">Education <span><span class="lg">2020 → 2028 · 1 tick = 1 yr</span><span class="sm">'20–'28 · 1 yr/tick</span></span></h2>
+        <div class="tl-capture edu" data-from="2020-01" data-to="2028-12" data-unit="year">
+          <div class="tl-row">
+            <span class="tl-lbl"><img src="assets/logos/cornell.svg" alt="">cornell</span>
+            <span class="tl-trace"><span class="val" data-start="2026-08" data-end="2028-05" data-name="Cornell University"
+              data-info="B.S. Electrical &amp; Computer Engineering · 2026 – 2028">Cornell<span class="more"> · BS ECE</span></span></span>
+            <dl class="tl-sub"><dt>where</dt><dd>Ithaca, NY</dd><dt>clubs</dt><dd>IEEE · Big Red Billiards Club · Blockchain</dd><dt>note</dt><dd class="todo">your one-liner here</dd></dl>
+          </div>
+          <div class="tl-row">
+            <span class="tl-lbl"><img src="assets/logos/drexel.svg" alt="">drexel</span>
+            <span class="tl-trace"><span class="val" data-start="2024-09" data-end="2026-06" data-name="Drexel University"
+              data-info="B.S. Electrical &amp; Computer Engineering · 2024 – 2026">Drexel<span class="more"> · BS ECE</span></span></span>
+            <dl class="tl-sub"><dt>where</dt><dd>Philadelphia, PA</dd><dt>gpa</dt><dd>3.7 / 4.0</dd><dt>clubs</dt><dd>Army ROTC · SASE · Electric Racing</dd><dt>note</dt><dd>At Drexel, I engaged in undergraduate research and gained valuable industry experience through a co-op at WMI. Outside school, I enjoyed rucking to the Please Touch Museum with Task Force Dragon, and getting Thai tea from Pete's Little Lunch Box.</dd></dl>
+          </div>
+          <div class="tl-row">
+            <span class="tl-lbl"><img src="assets/logos/ib.svg" alt="">ib</span>
+            <span class="tl-trace"><span class="val" data-start="2022-09" data-end="2024-06" data-name="International Baccalaureate"
+              data-info="IB Diploma Programme at Central High School · 2022 – 2024">IB<span class="more"> Diploma</span></span></span>
+            <dl class="tl-sub"><dt>where</dt><dd>Philadelphia, PA (at Central High School)</dd><dt>note</dt><dd class="todo">your one-liner here</dd></dl>
+          </div>
+          <div class="tl-row">
+            <span class="tl-lbl"><img src="assets/logos/chs.svg" alt="">chs</span>
+            <span class="tl-trace"><span class="val" data-start="2020-09" data-end="2024-06" data-name="Central High School"
+              data-info="Bachelor of Arts · 2020 – 2024">Central<span class="more"> HS · BA</span></span></span>
+            <dl class="tl-sub"><dt>where</dt><dd>Philadelphia, PA</dd><dt>gpa</dt><dd>4.35 / 4.0</dd><dt>clubs</dt><dd>VP, CHS String Orchestra · President, Martial Arts Club</dd><dt>note</dt><dd class="todo">your one-liner here</dd></dl>
+          </div>
+        </div>
+        <svg class="zoom" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <line vector-effect="non-scaling-stroke" /><line vector-effect="non-scaling-stroke" />
+        </svg>
+        <h2 class="cap-title">Experience <span><span class="lg">zoom · 1 tick = 1 mo</span><span class="sm">zoom · 1 mo/tick</span></span></h2>
+        <div class="tl-capture exp" data-from="2025-09" data-to="2027-03" data-unit="month">
+          <div class="tl-row">
+            <span class="tl-lbl"><img src="assets/logos/c2s2.svg" alt="">c2s2</span>
+            <span class="tl-trace"><span class="val" data-start="2026-11" data-name="Cornell Custom Silicon Systems"
+              data-info="Digital Subteam Member · Nov 2026 – present">C2S2<span class="more"> · Digital</span></span></span>
+            <dl class="tl-sub"><dt>where</dt><dd>Ithaca, NY</dd><dt>note</dt><dd class="todo">your one-liner here</dd></dl>
+          </div>
+          <div class="tl-row">
+            <span class="tl-lbl"><img src="assets/logos/wmi.svg" alt="">wmi</span>
+            <span class="tl-trace"><span class="val" data-start="2026-03" data-end="2026-08" data-name="Woodward McCoach, Inc."
+              data-info="FPGA Development Engineer (internship) · Mar – Aug 2026">FPGA<span class="more"> Dev Engineer</span></span></span>
+            <dl class="tl-sub"><dt>where</dt><dd>West Chester, PA</dd><dt>note</dt><dd class="todo">your one-liner here</dd></dl>
+          </div>
+          <div class="tl-row">
+            <span class="tl-lbl"><img src="assets/logos/vandal.svg" alt="">vandal</span>
+            <span class="tl-trace"><span class="val" data-start="2025-11" data-end="2026-05" data-name="Drexel VLSI and Algorithms Lab (VANDAL)"
+              data-info="Research Assistant · Nov 2025 – May 2026">Research<span class="more"> Asst.</span></span></span>
+            <dl class="tl-sub"><dt>where</dt><dd>Philadelphia, PA</dd><dt>note</dt><dd class="todo">your one-liner here</dd></dl>
+          </div>
+        </div>
+        <p class="tl-hint"><span class="on-mouse"><span class="w">hover over or </span>click</span><span class="on-touch">tap</span> any <span class="w">bar</span><span class="l">entry</span> to inspect it</p>
       </div>
     </section>
   </main>

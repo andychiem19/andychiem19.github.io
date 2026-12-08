@@ -1,5 +1,5 @@
-// Builds portfolio.pdf: a concise print of the home page (headlines, diagrams and links to the
-// live writeups), using the @media print block in style.css.
+// Builds portfolio.pdf: a landscape slide deck of the home page (title slide, then one project title +
+// block diagram per slide), using the @media print block in style.css.
 // Usage: node tools/build-pdf.js <site-dir> <output.pdf>
 const path = require("path");
 const { chromium } = require("playwright");
