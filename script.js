@@ -117,7 +117,7 @@ document.querySelectorAll(".proj .org").forEach((p) => {
   p.setAttribute("aria-label", "Organization: " + name);
 });
 
-// Project links are output port flags named after the signal: eth_100g.writeup, swift_greeks.github, tof_radar.website
+// Project links are output port flags named after the signal: eth_100g.writeup, swift_greeks.github, tof_lidar.website
 document.querySelectorAll(".proj .links a").forEach((a) => {
   const sig = a.closest(".proj").querySelector(".cap-head span").textContent;
   a.setAttribute("aria-label", a.textContent);
